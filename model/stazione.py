@@ -1,0 +1,27 @@
+
+from dataclasses import dataclass
+
+@dataclass
+class Stazione: #creo la classe stazione con dataclass
+    id: int
+    nome: str
+    localita: str
+    altitudine: int
+    binari: int
+    attiva: int
+
+
+    def __eq__(self, other):
+        return isinstance(other, Stazione) and self.id == other.id
+
+    def __str__(self): #inserisco in questo metodo gli attributi che mi servirà stampare
+        return f"[{self.id}] {self.nome} ({self.localita})"
+
+    def __repr__(self):
+        return f"[{self.id}] {self.nome} ({self.localita})"
+
+    def __hash__(self):
+        return hash(self.id)
+
+
+
